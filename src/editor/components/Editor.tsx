@@ -70,6 +70,7 @@ import {
   DataNodeDefaults,
   NodeErrors,
   mapGlslErrorsToNodes,
+  outputsCode,
 } from '@core/graph';
 
 import FlowEditor, {
@@ -810,7 +811,7 @@ const Editor = ({
         const type: EdgeType | undefined =
           (sourceGraphNode as SourceNode).stage ||
           sourceGraphNode.outputs?.[0]?.dataType;
-        const isCode = sourceGraphNode.type === 'source';
+        const isCode = outputsCode(sourceGraphNode);
 
         const addedEdge: Edge = {
           id: newEdgeId,
@@ -852,7 +853,7 @@ const Editor = ({
       const edgeType = (sourceFlowNode.data as FlowNodeDataData).dataType;
       const type: EdgeType | undefined =
         (sourceFlowNode.data as FlowNodeSourceData).stage || edgeType;
-      const isCode = sourceFlowNode.type === 'source';
+      const isCode = outputsCode(sourceFlowNode);
 
       const addedEdge: FlowEdgeOrLink = {
         ...newEdge,
@@ -868,8 +869,10 @@ const Editor = ({
         { nodes: flowNodes, edges: flowEdges },
         addedEdge
       );
+      // The bake toggle is on the input being plugged into, so update the
+      // target node
       const nodesWithInput = nodes.map((node) =>
-        node.id === sourceId
+        node.id === targetId
           ? updateFlowInputInternal(node, targetHandleId, { baked: isCode })
           : node
       );
@@ -2489,7 +2492,7 @@ const Editor = ({
             selected={smallScreenEditorTabIndex}
             className={styles.shrinkGrowRows}
           >
-            <TabGroup>
+            <TabGroup className={styles.smallScreenTabs}>
               <Tab>Scene</Tab>
               <Tab>Editor</Tab>
               <div className={cx(styles.tabControls)}>{toolbarElements}</div>

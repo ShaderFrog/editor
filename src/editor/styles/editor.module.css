@@ -152,13 +152,13 @@
   width: 100%;
 }
 
+/* One row that fills the space, so the scene pane's height: 100% resolves.
+   An "auto" row here sizes the pane to its toolbar and the canvas collapses
+   to 0px tall. */
 .sceneAndControls {
   height: 100%;
   display: grid;
-}
-.smallScreen .sceneAndControls {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .code {
@@ -857,6 +857,25 @@ textarea.error {
 }
 .tabControls.col3 {
   grid-template-columns: auto 1fr 1fr;
+}
+
+/* On phones the toolbar is wider than the space next to the Scene / Editor
+   tabs, so it covered the tabs and wrapped over the scene toolbar. Give it its
+   own row under the tabs instead. Not a scrolling row, because that would clip
+   the save button's dropdown menu. */
+.smallScreenTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.smallScreenTabs .tabControls {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-basis: 100%;
+  padding: 3px 4px;
+  border-top: 1px solid #383d3f;
 }
 
 .tabAnnotation {
